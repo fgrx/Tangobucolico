@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #65a30d;
+  --color-primaryMedium: #b0cf76;
+  --color-primaryLight: #dce6ca;
+  --color-secondary: #b91c1c;
+  --color-secondaryLight: #fecaca;
+  --color-backgroundDarker: #f4efd9;
+  --color-backgroundDarkMode: #6f571e;
+  --color-background: #fdfaee;
+  --color-dark: #414141;
+  --color-light: #fff;
+  --color-menuLight: #b0cf76;
+  --color-menuDark: #65a30d;
+}
+
+@layer utilities {
+  .bg-menu {
+    background-color: var(--color-menuLight);
+  }
+}
+
+.form-container {
+  color: white;
+  text-align: left !important;
+
+  .label-description {
+    color: white;
+  }
+
+  .ml-form-embedContainer .ml-form-align-center {
+    text-align: left !important;
+  }
+
+  .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+p {
+  margin-bottom: 1em !important;
+}
+
+button p {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+strong {
+  font-weight: 900 !important;
+  font-size: 1.1em;
+}

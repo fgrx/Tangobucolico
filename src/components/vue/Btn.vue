@@ -29,11 +29,11 @@ const emits = defineEmits(["click", "btn-click"]);
 const clickAction = () => emits("click", "btn-click");
 
 const bgColorComputed = computed(() =>
-  disabledRef.value ? "primaryMedium" : color,
+  disabledRef.value ? "bg-primaryMedium" : `bg-${color}`,
 );
 
 const textColorComputed = computed(() =>
-  disabledRef.value ? "light" : textColor,
+  disabledRef.value ? "text-light" : `text-${textColor}`,
 );
 </script>
 
@@ -44,7 +44,7 @@ const textColorComputed = computed(() =>
         @click="clickAction"
         :type="typeButton"
         :disabled="disabled"
-        :class="`inline-block pulse px-6 py-3 text-md font-medium leading-6 text-center text-${textColorComputed}  transition bg-${bgColorComputed}  rounded shadow ripple focus:outline-none `"
+        :class="[bgColorComputed, textColorComputed, 'inline-block pulse px-6 py-3 text-md font-medium leading-6 text-center transition rounded shadow ripple focus:outline-none']"
       >
         <span class="uppercase">
           <slot></slot>

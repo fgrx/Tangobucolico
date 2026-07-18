@@ -1,9 +1,11 @@
 import { defineConfig } from "astro/config";
 import vue from "@astrojs/vue";
 import mdx from "@astrojs/mdx";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 
-// https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), vue(), mdx()],
+  integrations: [vue(), mdx()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

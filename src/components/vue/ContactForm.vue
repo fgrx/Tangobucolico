@@ -20,7 +20,8 @@ export default {
   data() {
     return {
       color: "rose-600",
-      cssFormLayout: `block w-full py-3 px-1 mt-2 text-gray-800  rounded  focus:${this.color}`,
+      cssFormLayout: `block w-full py-3 px-4 mt-2 text-gray-800 bg-white border border-gray-300 rounded focus:ring-2 focus:ring-rose-600 focus:border-rose-600`,
+
       isSent: false,
       name: "",
       email: "",
@@ -53,7 +54,6 @@ export default {
           const res = await fetch("/", {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            formData,
             body: new URLSearchParams(formData).toString(),
           });
 

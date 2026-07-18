@@ -18,7 +18,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="w-full h-16 flex items-center mb-70 shadow-lg bg-menuDark">
+  <div class="w-full h-16 flex items-center shadow-lg bg-menuDark">
     <!-- logo part -->
     <div class="container mx-auto float-root">
       <div class="float-left mt-0">

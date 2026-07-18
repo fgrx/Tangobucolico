@@ -9,7 +9,7 @@ export interface Props {
   size?: "big";
   float?: "left" | "right";
   center: boolean;
-  form?: "square" | "circle;";
+  form?: "square" | "circle";
 }
 
 const { title, image, content, location, size, float, form, center } =
@@ -41,7 +41,6 @@ if (form === "square") {
       class={`${formClass} object-cover"`}
       src={image}
       alt=""
-      format="webp"
       height={300}
       width={300}
     />

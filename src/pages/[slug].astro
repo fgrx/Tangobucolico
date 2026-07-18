@@ -1,23 +1,30 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-  const pages = await Astro.glob("../content/**/*.md*");
-
-  return pages.map((page) => ({
-    params: {
-      slug: page.frontmatter.slug,
-    },
-    props: {
-      page,
-    },
-  }));
+  const pages = await getCollection("pages");
+  const seen = new Set();
+  return pages
+    .filter((page) => {
+      if (seen.has(page.data.slug)) return false;
+      seen.add(page.data.slug);
+      return true;
+    })
+    .map((page) => ({
+      params: {
+        slug: page.data.slug,
+      },
+      props: {
+        page,
+      },
+    }));
 }
 
-const { Content } = Astro.props.page;
+const { Content } = await render(Astro.props.page);
 const { image, title, description, subtitle, ogImage, hasTopBanner } =
-  Astro.props.page.frontmatter;
+  Astro.props.page.data;
 ---
 
 <Layout title={title} ogImage={ogImage}>

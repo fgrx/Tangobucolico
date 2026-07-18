@@ -16,7 +16,7 @@ export interface Props {
 const { title, content, bgColor } = Astro.props;
 ---
 
-<div class=`bg-${bgColor}`>
+<div style={`background-color: ${bgColor}`}>
   <div class="container mx-auto my-6 py-6">
     <div class="text-center"><h2>{title}</h2></div>
 
@@ -29,7 +29,6 @@ const { title, content, bgColor } = Astro.props;
               src={item.image}
               width={450}
               height={300}
-              format="webp"
               alt=""
             />
             <p class="text-center mt-3">
