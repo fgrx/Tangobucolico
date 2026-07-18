@@ -241,8 +241,8 @@ declare module 'astro:content' {
   collection: "pages";
   data: any
 } & { render(): Render[".mdx"] };
-"tango-bucolico-festival-default.mdx": {
-	id: "tango-bucolico-festival-default.mdx";
+"tango-bucolico-festival-2026.mdx": {
+	id: "tango-bucolico-festival-2026.mdx";
   slug: "tango-bucolico-festival";
   body: string;
   collection: "pages";
