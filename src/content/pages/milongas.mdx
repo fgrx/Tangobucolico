@@ -1,85 +1,144 @@
 ---
-title: "Milonga samedi 6 septembre au cloître de Crémieu"
+title: "Milonga concert le 30 août au cloître de Crémieu"
 slug: "milongas-bals-de-tango"
-description: "Un après-midi de folie avec DJ Nico A-Narco (Montpellier) !"
+description: "Prolongez l'esprit festival avec une milonga dans le magnifique cloître de Crémieu, en présence de DJ Jérôme Pianta et du duo Paloma Barrales & Agustin Luna."
 ---
 
 import Container from "../../components/Container.astro";
 import TextWithImage from "../../components/TextWithImage.astro";
 import { Image } from "astro:assets";
-import Person from "../../components/Person.astro";
 import Btn from "../../components/vue/Btn.vue";
 
 <Container>
 
-<TextWithImage order="imageText">
+<section class="text-center mt-6  md:mt-10 md:mb-6 px-2">
+  <p class="mt-6 text-lg md:text-xl text-dark/70 max-w-2xl mx-auto">
+    Ça vous tente de prolonger l'esprit festival avec une milonga dans le
+    magnifique cloître de Crémieu ? Nous aussi. On s'est d'ailleurs très
+    appliqué puisqu'on y invite <strong>2 guests</strong> :
+  </p>
+</section>
+
+<TextWithImage order="imageText" bgcolor="#fdfaee">
 
 <Image
-  src="/img/photos/djs/nicoanarco.jpg"
-  width={400}
+  src="/img/photos/djs/jerome.jpg"
+  width={500}
   height={700}
-  
-  alt=""
-  class="mb-8 mx-auto"
+  alt="DJ Jérôme Pianta"
+  class="rounded-2xl shadow-lg object-cover w-full h-auto md:h-full aspect-[5/7] md:aspect-auto"
   slot="content1"
 />
 
-<section slot='content2'>
-## Avec DJ Nico A-Narco !
-
-Nico est l'indispensable trublion de la scène du sud de la France. A la fois DJ, prof de tango et organisateur de plusieurs événements merveilleux comme "La tendresse" (Montpellier) ou le marathon de tango "le MIA" (Arles/Marseille).
-
-Il a le tango dans la peau : c'est sa passion, son métier et un véritable mode de vie.
-
-Mais Nico n'est pas seulement un super DJ biberonné au Canaro, c'est aussi un photographe talentueux et un artiste de rue multifacette. C'est un personnage attachant et pétillant que nous sommes donc enchantés de l'inviter à nous faire découvrir son univers riche, poétique et joyeux.
-
+<section slot="content2" class="flex flex-col justify-center h-full">
+  <span class="inline-flex items-center justify-center self-start bg-primary text-white text-xs font-semibold uppercase tracking-widest rounded-full px-4 py-2 mt-6 md:mt-0 mb-4 leading-tight text-center">
+    Un DJ tout en bucolitude
+  </span>
+  <h2 class="text-3xl md:text-4xl font-bold text-dark">Jérôme Pianta</h2>
+  <p class="mt-1 text-sm uppercase tracking-widest text-dark/50">de Grenoble</p>
+  <p class=" text-dark/80 leading-relaxed">
+    Jérôme Pianta mettra le feu au cloître avec une sélection soignée de tangos.
+    Un DJ de Grenoble réputé pour son énergie et son goût sûr, entre tradition
+    et modernité, pour accompagner vos après-midis de danse.
+  </p>
 </section>
+
 </TextWithImage>
 
-<TextWithImage order="imageText">
+<TextWithImage order="textImage" bgcolor="#f4efd9" invert>
+
+<section slot="content1" class="flex flex-col justify-center h-full">
+  <span class="inline-flex items-center justify-center self-start bg-secondary text-white text-xs font-semibold uppercase tracking-widest rounded-full px-4 py-2 mt-6 md:mt-0 mb-4 leading-tight text-center">
+    Musique Live
+  </span>
+  <h2 class="text-3xl md:text-4xl font-bold text-dark">
+    Duo Paloma Barrales & Agustin Luna
+  </h2>
+  <p class="mt-1 text-sm uppercase tracking-widest text-dark/50">Buenos Aires</p>
+  <p class=" text-dark/80 leading-relaxed">
+    Une voix et une guitare, deux artistes complices qui réinterprètent le
+    répertoire du tango avec passion. Le duo Paloma Barrales (voix) et Agustin
+    Luna (guitare) embarque le public dans un voyage musical intense et
+    chaleureux.
+  </p>
+</section>
 
 <Image
-  src="/img/photos/cremieu/cloitre.jpg"
-  width={400}
+  src="/img/photos/djs/duo.jpg"
+  width={500}
   height={700}
-  
-  alt="Photo des patisseries de la milonga"
-  class="mb-8 mx-auto"
+  alt="Le duo Paloma Barrales et Agustin Luna"
+  class="rounded-2xl shadow-lg object-cover w-full h-auto md:h-full aspect-[5/7] md:aspect-auto"
   slot="content2"
 />
 
-<section slot='content1'>
-## 🗺️ Infos importantes
-
-- **C'est quand ?** Le samedi 29 mars de 15h00 à 20h00
-- **C'est où ?** A la salle des fêtes de Crémieu, dans une grande salle au magnifique parquet
-- Entrée 9€ / tartif adhérent·es 7€
-
-<h3 class="mt-4">👋 Vous souhaitez nous donner un coup de main ?</h3>
-
-Vous pouvez joindre [Perrine sur Facebook](https://www.facebook.com/perrine.reinisch) pour être ajouté·e au groupe Whatsapp des bénévoles ou simplement vous inscrire pour cette occasion.
-
-Vous pouvez nous aider au bar ou à l'accueil pendant une heure et demie ; votre entrée sera gratuite avec une consommation offerte 💗
-
-</section>
 </TextWithImage>
 
-<TextWithImage order="imageText">
+<section class="my-10 md:my-16">
+  <div class="bg-primary text-white rounded-3xl p-6 md:p-12 shadow-xl">
+    <h2 class="text-2xl md:text-4xl font-bold text-center mb-8">
+      Infos pratiques
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white/15 backdrop-blur rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-3">📆</div>
+        <h3 class="font-semibold text-lg mb-1">C'est quand ?</h3>
+        <p class="text-white/90">
+          Dimanche 30 août
+          <br />
+          de 15h à 20h
+        </p>
+      </div>
+      <div class="bg-white/15 backdrop-blur rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-3">🗺️</div>
+        <h3 class="font-semibold text-lg mb-1">C'est où ?</h3>
+        <p class="text-white/90">Au cloître de Crémieu</p>
+        <Image
+          src="/img/photos/milongas/milongacloitre2.jpeg"
+          width={600}
+          height={400}
+          alt="Le cloître de Crémieu"
+          class="rounded-2xl shadow-lg object-cover w-full mt-4"
+        />
+      </div>
+      <div class="bg-white/15 backdrop-blur rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-3">💰</div>
+        <h3 class="font-semibold text-lg mb-1">Ça coûte combien ?</h3>
+        <p class="text-white/90">
+          12 € / 10 € pour les adhérent·es
+          
+        </p>
+            <p class="text-center text-white/90 mt-8 text-sm">
+      (Et il sera temps de renouveler votre adhésion 😉)
+    </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<TextWithImage order="imageText" bgcolor="#fdfaee">
 
 <Image
   slot="content1"
   src="/img/photos/newsletter.jpg"
   width={800}
   height={500}
-  
   alt="Jambes qui dansent"
+  class="rounded-2xl shadow-lg object-cover w-full h-auto"
 />
 
-<section slot='content2'>
-<h2>Ne ratez aucune milonga en vous abonnant à notre newsletter</h2>
+<section slot="content2">
+<h2 class="text-2xl md:text-3xl font-bold text-dark">Ne ratez aucune milonga en vous abonnant à notre newsletter</h2>
 
-<p>Saisissez votre email ci-dessous pour ne rater aucun évenement</p>
-<div class="ml-embedded form-container text-dark" data-form="eVDGbP" />
+<p class="mt-2 text-dark/80">
+  Saisissez votre email ci-dessous pour ne rater aucun événement
+</p>
+<script
+  async
+  src="https://subscribe-forms.beehiiv.com/v3/loader.js"
+  data-beehiiv-form="7cec9154-7ea6-4108-8a3b-6a7619f65c75"
+></script>
 
 </section>
 </TextWithImage>
