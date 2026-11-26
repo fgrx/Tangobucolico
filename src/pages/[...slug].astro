@@ -5,8 +5,9 @@ import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
   const pages = await getCollection("pages");
+  const editions = await getCollection("editions");
   const seen = new Set();
-  return pages
+  return [...pages, ...editions]
     .filter((page) => {
       if (seen.has(page.data.slug)) return false;
       seen.add(page.data.slug);

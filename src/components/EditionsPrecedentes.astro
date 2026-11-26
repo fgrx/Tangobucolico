@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+
+export interface Props {
+  title?: string;
+}
+
+const { title = "Souvenirs de nos éditions précédentes" } = Astro.props;
+
+const editions = (await getCollection("editions")).sort(
+  (a, b) => b.data.year - a.data.year,
+);
+---
+
+<section class="bg-primaryLight py-4">
+  <div class="container mx-auto my-8 px-4">
+    <div class="text-center mb-8">
+      <h2>{title}</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {
+        editions.map((edition) => (
+          <a
+            href={`/${edition.data.slug}`}
+            class="group relative block rounded-lg overflow-hidden shadow-md"
+          >
+            <Image
+              class="object-cover w-full h-72 lg:h-80 rounded-lg transition-transform duration-300 group-hover:scale-105"
+              src={edition.data.cardImage ?? edition.data.ogImage}
+              width={600}
+              height={450}
+              alt={`Photo de l'édition ${edition.data.year} du festival`}
+            />
+            <div class="absolute inset-0 bg-black opacity-20 group-hover:opacity-40 transition-opacity rounded-lg" />
+            <div class="absolute inset-0 flex items-center justify-center text-white">
+              <div class="text-center">
+                <p class="text-5xl title">{edition.data.year}</p>
+                {edition.data.subtitle && (
+                  <p class="text-lg mt-2">{edition.data.subtitle}</p>
+                )}
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
