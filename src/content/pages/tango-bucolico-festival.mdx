@@ -15,7 +15,12 @@ import TextWithImage from "../../components/TextWithImage.astro";
 import TextOverImage from "../../components/TextOverImage.astro";
 import Gallerie from "../../components/Gallerie.astro";
 import EditionsPrecedentes from "../../components/EditionsPrecedentes.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import FestivalLanguage from "../../components/FestivalLanguage.astro";
 import { Image } from "astro:assets";
+
+<InnerHero image="/img/photos/photos-danse/dos2.jpg" alt="Couple de tango dansant enlacé, vu de dos" title="Tango Bucólico Festival" description="Rendez-vous du 2 au 4 juillet 2027 à Crémieu pour une nouvelle édition !" />
+<FestivalLanguage lang="fr" />
 
 <TextWithImage order="imageText">
 
@@ -28,7 +33,7 @@ import { Image } from "astro:assets";
 />
 
 <section slot="content1">
-  ## Rendez-vous du 2 au 4 juillet 2027 pour une nouvelle édition !
+  ## Nous sommes en train de préparer l'édition de 2027 !
   <p>
     Pour recevoir en avant première le programme de l'édition 2027,
     inscrivez-vous à notre newsletter :

@@ -2,11 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import logo from "../assets/img/tangobucolico_logo_rond.png";
-import hero from "../assets/img/photos/balphoto2.jpg";
 import festival from "../assets/img/photos/orchestre.jpg";
-import milonga from "../assets/img/photos/balcloitre.jpg";
-import pratique from "../assets/img/photos/pratique.jpg";
-import about from "../assets/img/photos/flou.jpg";
 import ActuList from "../components/home/ActuList.astro";
 import ContactForm from "../components/vue/ContactForm.vue";
 import MailInscriptionBanner from "../components/home/MailInscriptionBanner.astro";
@@ -20,7 +16,7 @@ const actus = (await getCollection("actus")).sort((a, b) => a.id.localeCompare(b
   <main class="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-visual">
-        <Image src={hero} alt="Danseurs de tango sous les arches à Crémieu" widths={[640, 960, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-photo" />
+        <img src="/img/photos/photos-danse/danse-rouge-et-noir-hero.webp" alt="Couples dansant le tango, dont une danseuse en robe rouge" width="2000" height="936" loading="eager" fetchpriority="high" class="hero-photo" />
       </div>
       <div class="hero-copy">
         <h1 id="hero-title">Le tango argentin <em>doux et bucolique</em></h1>
@@ -38,18 +34,18 @@ const actus = (await getCollection("actus")).sort((a, b) => a.id.localeCompare(b
           <span class="explore-text"><strong>Festival</strong><small>Tous les ans, le 1er week-end de juillet</small></span>
         </a>
         <a class="explore-item" href="/milongas-bals-de-tango">
-          <Image src={milonga} alt="Couples dansant le tango dans le cloître" widths={[400, 700]} sizes="(max-width: 800px) 100vw, 33vw" loading="lazy" />
+          <img src="/img/photos/photos-danse/jambes-milongas.webp" alt="Couples dansant le tango sur le parquet d’une milonga" width="1000" height="749" loading="lazy" />
           <span class="explore-text"><strong>Milongas</strong><small>Les bals de tango argentil</small></span>
         </a>
         <a class="explore-item" href="/pratiques-stages-tango">
-          <Image src={pratique} alt="Danseurs réunis pendant une pratique de tango" widths={[400, 700]} sizes="(max-width: 800px) 100vw, 33vw" loading="lazy" />
+          <img src="/img/photos/photos-danse/mains2.jpg" alt="Gros plan sur les mains de deux partenaires de tango entrelacées" width="2048" height="1365" loading="lazy" />
           <span class="explore-text"><strong>Pratiques</strong><small>Pour s'entrainer, expérimenter et progresser !</small></span>
         </a>
       </div>
     </section>
 
     <section class="about section-wrap" aria-labelledby="about-title">
-      <div class="about-image"><Image src={about} alt="Couple dansant le tango" widths={[500, 850]} sizes="(max-width: 800px) 100vw, 45vw" loading="lazy" /></div>
+      <div class="about-image"><img src="/img/photos/photos-danse/fun-about.webp" alt="Un couple danse le tango enlacé, la danseuse lève le bras" width="1200" height="800" loading="lazy" /></div>
       <div class="about-copy">
         <h2 id="about-title">Pour un tango tout doux et bucolique</h2>
         <p>Tango Bucólico, c’est une équipe de passionné·e·s lancée dans la folle aventure d’un festival à Crémieu à ciel ouvert, avec grand orchestre, parquet sous les étoiles et tangueros de tous horizons.</p>
