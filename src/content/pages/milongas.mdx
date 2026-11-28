@@ -4,169 +4,100 @@ slug: "milongas-bals-de-tango"
 subtitle: "Samedi 9 janvier, de 15h à 20h, Salle des Fêtes de Crémieu"
 description: "Une milonga de début d'année dans notre magnifique Salle des Fêtes avec parquet, musicalisée par Martin Lionti et ses vinyles. Et notre bar, avec ses bières artisanales, son vin bio et les cheesecakes de Perrine, bien sûr !"
 ogImage: "/img/photos/djs/martin.jpg"
+hasTopBanner: true
 ---
 
-import Container from "../../components/Container.astro";
-import TextWithImage from "../../components/TextWithImage.astro";
-import { Image } from "astro:assets";
+import InnerHero from "../../components/InnerHero.astro";
+import MailInscriptionBanner from "../../components/home/MailInscriptionBanner.astro";
+import hero from "../../assets/img/photos/balcloitre.jpg";
 
-<Container>
+<div class="inner-page">
+  <InnerHero image={hero} alt="Couples de tango dansant dans le cloître" title="La première Milongaaaaaaa de l'année !" description="On commence l'année au son des vinyles de Martin Lionti et des calories du cheese cake de Perrine 😋" />
 
-<section class="text-center mt-6  md:mt-10 md:mb-6 px-2">
-  <p class="mt-6 text-lg md:text-xl text-dark/70 max-w-2xl mx-auto">
-    Ça vous tente de bien commencer l'année en tango ? Nous aussi. On vous donne
-    rendez-vous dans notre magnifique <strong>Salle des Fêtes</strong> de
-    Crémieu, avec son <strong>parquet de danse</strong>, musicalisée par
-    <strong>Martin Lionti et ses vinyles</strong> !
+<section class="inner-section inner-wrap" aria-labelledby="milonga-heading">
+  <h2 id="milonga-heading">Alors on danse ?</h2>
+  <p class="inner-lead">
+    Ça vous tente de bien commencer l’année en tango ? Rendez-vous dans notre
+    magnifique Salle des Fêtes de Crémieu, avec son parquet de danse, pour une
+    milonga musicalisée par Martin Lionti et ses vinyles !
   </p>
-</section>
-
-<TextWithImage order="textImage" bgcolor="#fdfaee">
-
-<Image
-  src="/img/photos/djs/martin.jpg"
-  width={1000}
-  height={542}
-  alt="Martin Lionti aux platines, derrière ses vinyles"
-  class="rounded-2xl shadow-lg object-cover w-full h-auto aspect-[16/9]"
-  slot="content1"
-/>
-
-<section slot="content2" class="flex flex-col justify-center h-full">
-  <span class="inline-flex items-center justify-center self-start bg-primary text-white text-xs font-semibold uppercase tracking-widest rounded-full px-4 py-2 mt-6 md:mt-0 mb-4 leading-tight text-center">
-    Aux vinyles
-  </span>
-  <h2 class="text-3xl md:text-4xl font-bold text-dark">Martin Lionti</h2>
-  <p class="mt-1 text-sm uppercase tracking-widest text-dark/50">
-    Argentin d'origine · DJ depuis 2017
-  </p>
-  <p class=" text-dark/80 leading-relaxed">
-    Argentin d'origine, Martin Lionti a grandi dans un univers où le tango
-    faisait naturellement partie du quotidien. Depuis 2017, il musicalise des
-    milongas, festivals et marathons de tango en France et en Europe, avec une
-    seule priorité : offrir aux danseurs une expérience vivante, fluide et
-    profondément musicale.
-  </p>
-  <p class=" text-dark/80 leading-relaxed">
-    Son univers musical est résolument ancré dans l'Âge d'Or du tango. Il aime
-    construire ses sets comme une histoire, en respectant l'énergie de la piste
-    et en accompagnant les danseurs tout au long de la soirée.
-  </p>
-  <blockquote class="mt-4 border-l-4 border-primary pl-4 italic text-dark/80">
-    « Le tango est un dialogue entre l'orchestre et les danseurs. Mon rôle est
-    simplement de faire naître cette conversation. »
-  </blockquote>
-</section>
-
-</TextWithImage>
-
-<section class="my-10 md:my-16">
-  <div class="max-w-5xl mx-auto">
-    <h2 class="text-center mb-8 md:mb-12">La salle & le bar</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-      <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
-        <Image
-          src="/img/photos/sdf-festival2.jpg"
-          width={800}
-          height={450}
-          alt="Les danseurs sur le parquet de la Salle des Fêtes de Crémieu"
-          class="h-56 md:h-64 w-full object-cover"
-        />
-        <div class="p-6 text-center">
-          <h3 class="text-dark">La Salle des Fêtes de Crémieu</h3>
-          <p class="text-dark/80 leading-relaxed mt-2">
-            Notre magnifique salle, avec son <strong>parquet de danse</strong>.
-            De quoi tourner, passer la tête et s'abandonner à la musique comme
-            il se doit !
-          </p>
-        </div>
-      </div>
-      <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
-        <Image
-          src="/img/photos/milongas/patisseries.webp"
-          width={800}
-          height={450}
-          alt="Les cheesecakes de Perrine sur le buffet"
-          class="h-56 md:h-64 w-full object-cover"
-        />
-        <div class="p-6 text-center">
-          <h3 class="text-dark">Des glous et miams bucoliques !</h3>
-          <p class="text-dark/80 leading-relaxed mt-2">
-            Bières artisanales, vin bio et… les{" "}
-            <strong>cheesecakes de Perrine</strong>, bien sûr ! De quoi
-            reprendre des forces entre deux tandas.
-          </p>
-        </div>
-      </div>
+  <div class="inner-details">
+    <div>
+      <h3>Quand ?</h3>
+      <p>
+        Samedi 9 janvier
+        <br />
+        De 15h à 20h
+      </p>
+    </div>
+    <div>
+      <h3>Où ?</h3>
+      <p>Salle des Fêtes de Crémieu</p>
+    </div>
+    <div>
+      <h3>Combien ?</h3>
+      <p>
+        10 € non-adhérent·es
+        <br />8 € adhérent·es
+      </p>
+      <p>Et il sera peut-être temps de renouveler votre adhésion !</p>
     </div>
   </div>
 </section>
 
-<section class="my-10 md:my-16">
-  <div class="bg-primary text-white rounded-3xl p-6 md:p-12 shadow-xl">
-    <h2 class="text-2xl md:text-4xl font-bold text-center mb-8">
-      Infos pratiques
-    </h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white/15 backdrop-blur rounded-2xl p-6 text-center">
-        <h3 class="font-semibold text-lg mb-1">C'est quand ?</h3>
-        <p class="text-white/90">
-          Samedi 9 janvier
-          <br />
-          de 15h à 20h
-        </p>
-      </div>
-      <div class="bg-white/15 backdrop-blur rounded-2xl p-6 text-center">
-        <h3 class="font-semibold text-lg mb-1">C'est où ?</h3>
-        <p class="text-white/90">Salle des Fêtes de Crémieu</p>
-        <Image
-          src="/img/photos/cremieu/salledesfetes.jpg"
-          width={600}
-          height={400}
-          alt="La Salle des Fêtes de Crémieu"
-          class="rounded-2xl shadow-lg object-cover w-full mt-4"
-        />
-      </div>
-      <div class="bg-white/15 backdrop-blur rounded-2xl p-6 text-center">
-        <h3 class="font-semibold text-lg mb-1">Ça coûte combien ?</h3>
-        <p class="text-white/90">
-          10 € Non Adhérent·es
-          <br />
-          8 € pour les adhérent·es
-        </p>
-            <p class="text-center text-white/90 mt-8 text-sm">
-      (Et il sera peut-être temps de renouveler votre adhésion 😉)
-    </p>
-      </div>
+<section class="inner-section inner-tint" aria-labelledby="dj-heading">
+  <div class="inner-wrap inner-split">
+    <img
+      src="/img/photos/djs/martin.jpg"
+      width="1000"
+      height="542"
+      alt="Martin Lionti aux platines, derrière ses vinyles"
+      class="inner-photo"
+      loading="lazy"
+    />
+    <div>
+      <h2 id="dj-heading">Martin Lionti, aux vinyles</h2>
+      <p>
+        Argentin d’origine, Martin Lionti a grandi dans un univers où le tango
+        faisait naturellement partie du quotidien. Depuis 2017, il musicalise
+        des milongas, festivals et marathons de tango en France et en Europe,
+        avec une seule priorité : offrir aux danseurs une expérience vivante,
+        fluide et profondément musicale.
+      </p>
+      <p>
+        Son univers musical est ancré dans l’Âge d’Or du tango. Il construit ses
+        sets comme une histoire, en respectant l’énergie de la piste et en
+        accompagnant les danseurs tout au long de la soirée.
+      </p>
+      <blockquote
+        style={{
+          fontFamily: "Rufina, Georgia, serif",
+          fontSize: "1.35rem",
+          lineHeight: "1.5",
+          marginTop: "1.5rem",
+        }}
+      >
+        « Le tango est un dialogue entre l’orchestre et les danseurs. Mon rôle
+        est simplement de faire naître cette conversation. »
+      </blockquote>
     </div>
-
   </div>
 </section>
 
-<TextWithImage order="imageText" bgcolor="#fdfaee">
-
-<Image
-  slot="content1"
-  src="/img/photos/newsletter.jpg"
-  width={800}
-  height={500}
-  alt="Jambes qui dansent"
-  class="rounded-2xl shadow-lg object-cover w-full h-auto"
-/>
-
-<section slot="content2">
-<h2 class="text-2xl md:text-3xl font-bold text-dark">Ne ratez aucune milonga en vous abonnant à notre newsletter</h2>
-
-<p class="mt-2 text-dark/80">
-  Saisissez votre email ci-dessous pour ne rater aucun événement
-</p>
-<script
-  async
-  src="https://subscribe-forms.beehiiv.com/v3/loader.js"
-  data-beehiiv-form="7cec9154-7ea6-4108-8a3b-6a7619f65c75"
-></script>
-
-</section>
-</TextWithImage>
-
-</Container>
+  <section class="inner-section inner-wrap" aria-labelledby="salle-heading">
+    <h2 id="salle-heading">La salle & le bar</h2>
+    <div class="inner-split">
+      <div>
+        <img src="/img/photos/sdf-festival2.jpg" width="800" height="450" alt="Les danseurs sur le parquet de la Salle des Fêtes de Crémieu" class="inner-photo" loading="lazy" />
+        <h3 style={{ marginTop: "1.5rem" }}>La Salle des Fêtes de Crémieu</h3>
+        <p>Notre magnifique salle, avec son parquet de danse. De quoi tourner, passer la tête et s’abandonner à la musique comme il se doit !</p>
+      </div>
+      <div>
+        <img src="/img/photos/milongas/patisseries.webp" width="800" height="450" alt="Les cheesecakes de Perrine sur le buffet" class="inner-photo" loading="lazy" />
+        <h3 style={{ marginTop: "1.5rem" }}>Des glous et miams bucoliques !</h3>
+        <p>Bières artisanales, vin bio et les cheesecakes de Perrine, bien sûr. De quoi reprendre des forces entre deux tandas.</p>
+      </div>
+    </div>
+  </section>
+  <MailInscriptionBanner />
+</div>

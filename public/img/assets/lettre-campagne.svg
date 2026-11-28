@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Une lettre s’envole au-dessus de la campagne</title>
+  <desc id="desc">Une enveloppe ornée d’un cœur rouge portée par le vent survole des collines, des arbres et les toits d’un village.</desc>
+  <defs>
+    <clipPath id="scene"><path d="M0 0h600v340H0z"/></clipPath>
+  </defs>
+  <g clip-path="url(#scene)">
+    <!-- A quiet, open sky lets the letter own the composition. -->
+    <path d="M40 123c37-21 75-23 107-7m-119 28c31-13 61-14 86-4m73-71c21-10 47-10 66-2" stroke="#76935e" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M76 71c12-7 24-7 35 0m7-4c9-5 18-4 27 1m333 72c16-7 30-7 43 1" stroke="#a3b790" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- A ribbon of wind curves from the fields towards the envelope. -->
+    <path d="M63 183c36-25 78-19 88 4 9 21-8 38-33 31-17-5-18-22-9-27 13-7 30 7 41 21 30 38 72 33 103 4 23-22 29-63 70-78" stroke="#566f49" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+
+    <!-- Far fields and the village, drawn as clean printed shapes. -->
+    <path d="M0 254c94-43 167-53 240-29 65 22 105 22 163-7 69-35 126-29 197 4v118H0z" fill="#dce6ca"/>
+    <path d="M0 280c86-32 154-19 209 1 78 27 140 5 210-27 65-29 128-17 181 10v76H0z" fill="#b0cf76"/>
+    <path d="M0 313c89-25 156-18 218 0 100 29 190-31 283-29 44 1 76 10 99 20v36H0z" fill="#85a65b"/>
+
+    <g fill="#f4efd9" stroke="#48623f" stroke-width="2" stroke-linejoin="round">
+      <path d="M367 245v-27l17-10 18 11v26z"/>
+      <path d="M405 249v-35l20-13 22 13v37z"/>
+      <path d="M450 250v-28l19-11 18 12v31z"/>
+      <path d="M391 245v-38l7-5 7 5v40z"/>
+    </g>
+    <g stroke="#48623f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m364 219 20-13 20 13m-1-6 22-14 24 15m-2 8 22-13 22 15"/>
+      <path d="M379 244v-12h9v12m33 5v-15h10v15m35 4v-13h9v13"/>
+    </g>
+    <path d="M349 258c30-4 65-5 96-3m-270 40c24-4 48-3 69 1m238 7c28-5 57-3 83 4" stroke="#668a4a" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Small orchard silhouettes repeat at a measured rural rhythm. -->
+    <g stroke="#48623f" stroke-width="2.5" stroke-linecap="round">
+      <path d="M89 276v-31m84 30v-39m352 35v-43m35 57v-36"/>
+    </g>
+    <g fill="#719650">
+      <path d="M65 251c0-12 10-21 22-21 8-14 29-12 33 4 14 3 17 22 3 28H74c-9 0-13-5-9-11z"/>
+      <path d="M144 244c0-12 10-22 24-22 10-14 29-10 32 5 12 2 16 20 3 26h-50c-8 0-12-4-9-9z"/>
+      <path d="M498 238c0-12 10-22 23-22 10-15 30-9 32 6 13 4 17 20 3 26h-49c-10 0-13-5-9-10z"/>
+      <path d="M539 263c1-10 9-19 21-19 8-12 24-10 28 4 10 4 14 17 2 22h-43c-8 0-11-3-8-7z"/>
+    </g>
+    <g fill="#f4efd9">
+      <circle cx="101" cy="246" r="3"/><circle cx="179" cy="240" r="3"/><circle cx="533" cy="233" r="3"/>
+    </g>
+
+    <!-- The envelope is the only raised object: a real fold and a red heart. -->
+    <g transform="translate(343 107) rotate(-13)">
+      <path d="M-73-48H73a9 9 0 0 1 9 9v86a9 9 0 0 1-9 9H-73a9 9 0 0 1-9-9v-86a9 9 0 0 1 9-9z" fill="#fffaf0" stroke="#283e2b" stroke-width="3"/>
+      <path d="M-80 48-14 1m94 47L14 1" stroke="#78936a" stroke-width="2.5"/>
+      <path d="M-78-46 0 15l78-61" fill="#f4efd9" stroke="#283e2b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M0 25C-5 21-13 16-13 9c0-6 8-9 13-3 5-6 13-3 13 3 0 7-8 12-13 16z" fill="#a52d35" stroke="#792026" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+
+    <g fill="#a52d35">
+      <circle cx="27" cy="292" r="3"/><circle cx="51" cy="301" r="3"/><circle cx="280" cy="303" r="3"/><circle cx="305" cy="308" r="3"/><circle cx="577" cy="313" r="3"/>
+    </g>
+    <g stroke="#48623f" stroke-width="2" stroke-linecap="round">
+      <path d="M27 289v-8m24 17v-8m229 10v-9m25 14v-9m272 14v-8"/>
+    </g>
+  </g>
+</svg>

@@ -1,23 +1,28 @@
 ---
 title: "Contactez-nous"
 slug: "contact"
-description: "Une question ? Utilisez le formulaire de contact ci-dessous :"
+description: "Une question sur un bal, une pratique ou le festival ? Écrivez-nous."
+hasTopBanner: true
 ---
 
-import Container from "../../components/Container.astro";
+import InnerHero from "../../components/InnerHero.astro";
 import ContactForm from "../../components/vue/ContactForm.vue";
-import TextWithImage from "../../components/TextWithImage.astro";
-import { Image } from "astro:assets";
+import MailInscriptionBanner from "../../components/home/MailInscriptionBanner.astro";
+import photo from "../../assets/img/photos/discussion.jpg";
 
-<Container>
+<div class="inner-page">
+  <InnerHero image={photo} alt="Échanges entre les membres de Tango Bucólico" title="Besoin de nous contacter ?" description="Une question sur un bal, une pratique ou le festival ? Écrivez-nous, nous serons ravis de vous répondre." />
 
-<TextWithImage order="imageText">
-
-        <Image slot="content1" src="/img/photos/parada2.jpg" width={800}   height={500}  alt="Jambes qui dansent" />
-
-        <section slot='content2'>
-            <ContactForm client:load />
-        </section>
-
-</TextWithImage>
-</Container>
+  <section class="inner-section inner-wrap inner-split" aria-labelledby="contact-heading">
+    <div>
+      <h2 id="contact-heading">À bientôt sur la piste</h2>
+      <p class="inner-lead">Une envie de danser, une question pratique ou simplement un petit mot ? Nous sommes à votre écoute.</p>
+      <img src="/img/assets/lettre-campagne.svg" alt="Une lettre ornée d’un cœur rouge s’envole au-dessus des collines" width="600" height="340" loading="lazy" style={{ width: "min(100%, 500px)", height: "auto", marginTop: "1.5rem" }} />
+    </div>
+    <div class="inner-form">
+      <h2>Écrivez-nous</h2>
+      <ContactForm client:load />
+    </div>
+  </section>
+  <MailInscriptionBanner />
+</div>

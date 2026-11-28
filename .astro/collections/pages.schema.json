@@ -23,6 +23,13 @@
     "hasTopBanner": {
       "type": "boolean"
     },
+    "lang": {
+      "type": "string",
+      "enum": [
+        "fr",
+        "en"
+      ]
+    },
     "$schema": {
       "type": "string"
     }

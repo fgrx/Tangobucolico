@@ -1,6 +1,5 @@
 <script>
 import Alert from "./Alert.vue";
-import Btn from "./Btn.vue";
 
 export default {
   transition: {
@@ -9,7 +8,6 @@ export default {
   },
   components: {
     Alert,
-    Btn,
   },
   props: {
     hasCloseButton: {
@@ -20,7 +18,7 @@ export default {
   data() {
     return {
       color: "rose-600",
-      cssFormLayout: `block w-full py-3 px-4 mt-2 text-gray-800 bg-white border border-gray-300 rounded focus:ring-2 focus:ring-rose-600 focus:border-rose-600`,
+      cssFormLayout: `block w-full py-2 px-3 mt-1 text-gray-800 bg-background border border-gray-300 rounded focus:ring-2 focus:ring-menuDark focus:border-menuDark`,
 
       isSent: false,
       name: "",
@@ -57,14 +55,15 @@ export default {
             body: new URLSearchParams(formData).toString(),
           });
 
+          if (!res.ok) throw new Error(`Envoi impossible (${res.status})`);
+          this.error = false;
           this.isSent = true;
         } catch (error) {
           console.error(error);
-          this.error =
-            "Une erreur s'est produite... N'hésitez pas à me contacter par Instagram ! Merci pour votre patience :) .";
+          this.error = "Votre message n'a pas pu être envoyé. Réessayez dans quelques instants ou contactez-nous sur Instagram.";
         }
       } else {
-        this.error = "Veuillez remplir tous les champs s'il vous plait.";
+          this.error = "Veuillez renseigner votre nom, une adresse email valide et votre message.";
       }
     },
     closeAction() {
@@ -88,7 +87,7 @@ export default {
           plus rapidement possible.</Alert
         >
 
-        <Alert v-if="error" type="error" title="Erreur : Message non envoyé">{{
+          <Alert v-if="error" type="error" title="Message non envoyé">{{
           error
         }}</Alert>
       </div>
@@ -96,12 +95,13 @@ export default {
 
     <transition name="slide">
       <div>
-        <form
-          v-if="!isSent"
-          class="text-left"
-          name="contact"
-          method="POST"
-          netlify
+          <form
+            v-if="!isSent"
+            class="text-left"
+            name="contact"
+            method="POST"
+            netlify
+            @submit.prevent="sendMessage"
         >
           <p class="mt-5">
             <label class="block font-semibold"
@@ -122,6 +122,7 @@ export default {
                 type="email"
                 name="email"
                 :class="`${cssFormLayout}`"
+                required
             /></label>
           </p>
           <p class="mt-5">
@@ -129,30 +130,24 @@ export default {
               >Votre message :
               <textarea
                 v-model="message"
-                rows="8"
+                rows="4"
                 name="message"
                 :class="`${cssFormLayout}`"
+                required
               ></textarea>
             </label>
           </p>
-          <p>
-            <div class="flex">
-              <Btn
-                @click="sendMessage"
-                color="primary"
-                typeButton="button"
-                
-                :disabled="!isFormCompleted"
-                >Envoyer</Btn
-              >
-
-            </div>
-            
-          </p>
+          <div class="flex">
+            <button type="submit" class="send-button" :disabled="!isFormCompleted">Envoyer le message</button>
+          </div>
         </form>
       </div>
     </transition>
   </div>
 </template>
 
-
+<style scoped>
+.send-button { background: #283e2b; color: white; padding: .85rem 1.5rem; font-weight: 700; cursor: pointer; transition: background .2s ease-out; }
+.send-button:hover:not(:disabled) { background: #405a36; }
+.send-button:disabled { background: #b5c5a8; color: #273a27; cursor: not-allowed; }
+</style>

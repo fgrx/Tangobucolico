@@ -3,34 +3,44 @@ import { Image } from "astro:assets";
 import discussion from "../../assets/img/photos/discussion.jpg";
 ---
 
-<div
-  class="mail-inscription-banner bg-gradient-to-r from-primaryMedium to-primary"
->
-  <div class="container mx-auto my-8 py-10">
-    <div class="md:flex m-6">
-      <div class="flex-1 md:w-3/5 hidden md:block">
-        <Image
-          class="object-cover h-96 w-full rounded-lg"
-          src={discussion}
-          width={700}
-          alt="Deux personnes discutent"
-        />
-      </div>
-      <div class="md:w-2/5 text-left text-light m-6">
-        <h2 class="text-3xl">Recevoir nos informations</h2>
-        <p>Saisissez votre email ci-dessous pour ne rater aucun évenement</p>
-        <script
-          async
-          src="https://subscribe-forms.beehiiv.com/v3/loader.js"
-          data-beehiiv-form="7cec9154-7ea6-4108-8a3b-6a7619f65c75"></script>
-      </div>
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-inner">
+    <div class="newsletter-photo"><Image src={discussion} width={620} height={420} loading="lazy" alt="Échanges entre les membres de Tango Bucólico" /></div>
+    <div class="newsletter-copy">
+      <h2 id="newsletter-title">Gardons la connexion</h2>
+      <p>Recevez les nouvelles de l’association et les prochains rendez-vous de tango directement dans votre boîte mail.</p>
+      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="7cec9154-7ea6-4108-8a3b-6a7619f65c75"></script>
+      <a class="facebook-link" href="https://www.facebook.com/tangobucolico/" target="_blank" rel="noopener noreferrer" aria-label="Retrouvez Tango Bucólico sur Facebook (nouvel onglet)">
+        <svg class="facebook-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="15" fill="#fdfaee" stroke="#283e2b" stroke-width="2" />
+          <path d="M27.5 39V24.5h5l.8-6h-5.8v-3.3c0-1.8.6-2.7 2.7-2.7H34V7.2c-1.1-.2-2.8-.4-4.5-.4-5.3 0-8.3 3.2-8.3 8.7v3h-4.5v6h4.5V39" fill="#283e2b" />
+          <g fill="#f4c542">
+            <circle cx="36" cy="32" r="2.4" /><circle cx="40" cy="35" r="2.4" /><circle cx="38.5" cy="39.5" r="2.4" /><circle cx="33.5" cy="39.5" r="2.4" /><circle cx="32" cy="35" r="2.4" />
+            <circle cx="10" cy="11" r="1.8" /><circle cx="13" cy="13" r="1.8" /><circle cx="12" cy="16.5" r="1.8" /><circle cx="8" cy="16.5" r="1.8" /><circle cx="7" cy="13" r="1.8" />
+          </g>
+          <circle cx="36" cy="36" r="2" fill="#8a601c" />
+          <circle cx="10" cy="14" r="1.5" fill="#8a601c" />
+        </svg>
+        <span>Retrouvez-nous aussi sur <strong>Facebook</strong></span>
+        <svg class="facebook-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>
+      </a>
     </div>
   </div>
-</div>
+</section>
 
-<style scoped>
-  img {
-    width: 100%;
-    object-fit: cover;
-  }
+<style>
+  .newsletter { background: #b0cf76; color: #243322; }
+  .newsletter-inner { max-width: 1300px; margin: auto; padding: clamp(2rem, 4vw, 4rem); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+  .newsletter-photo :global(img) { width: 100%; height: 320px; object-fit: cover; display: block; }
+  .newsletter h2 { font-size: clamp(2.2rem, 3.8vw, 3.8rem) !important; line-height: 1.1 !important; margin: 0 0 1.25rem !important; }
+  .newsletter p { max-width: 39ch; line-height: 1.6; }
+  .facebook-link { display: inline-flex; align-items: center; gap: .8rem; min-height: 48px; margin-top: 1.5rem; color: #243322; text-decoration: none; font-size: 1rem; line-height: 1.4; }
+  .facebook-icon { flex: none; transition: transform .2s ease-out; }
+  .facebook-link strong { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .facebook-arrow { flex: none; transition: transform .2s ease-out; }
+  .facebook-link:hover .facebook-icon { transform: rotate(-6deg); }
+  .facebook-link:hover .facebook-arrow { transform: translateX(4px); }
+  .facebook-link:focus-visible { outline: 3px solid #b91c1c; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .facebook-icon, .facebook-arrow { transition: none; } }
+  @media (max-width: 800px) { .newsletter-inner { grid-template-columns: 1fr; } .newsletter-photo :global(img) { height: 220px; } }
 </style>

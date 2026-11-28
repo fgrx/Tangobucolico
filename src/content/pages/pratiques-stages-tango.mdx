@@ -2,75 +2,45 @@
 title: "Pratiques & stages de tango argentin"
 slug: "pratiques-stages-tango"
 description: "Pour travailler son tango, tester, expérimenter et se retrouver, rien ne vaut une bonne pratique !"
+hasTopBanner: true
 ---
 
-import Container from "../../components/Container.astro";
-import NewsletterBeehiiv from "../../components/NewsletterBeehiiv.astro";
-import TextWithImage from "../../components/TextWithImage.astro";
+import InnerHero from "../../components/InnerHero.astro";
+import MailInscriptionBanner from "../../components/home/MailInscriptionBanner.astro";
 import { Image } from "astro:assets";
-import Person from "../../components/Person.astro";
-import Btn from "../../components/vue/Btn.vue";
+import hero from "../../assets/img/photos/pratique.jpg";
+import dance from "../../assets/img/photos/parada.jpg";
 
-<Container>
+<div class="inner-page">
+  <InnerHero image={hero} alt="Danseurs réunis pendant une pratique de tango" title="Pratiques & stages" description="Pour travailler son tango, tester, expérimenter et se retrouver, rien ne vaut une bonne pratique !" />
 
-<TextWithImage order="imageText">
+  <section class="inner-section inner-wrap inner-split inner-split--wide" aria-labelledby="pratiques-heading">
+    <div>
+      <h2 id="pratiques-heading">Nos prochaines pratiques à Trept</h2>
+      <p class="inner-lead">On vous attend avec votre bonne humeur, votre envie de danser, de partager et de passer un bon moment ensemble :</p>
+      <ul class="inner-dates">
+        <li>Dimanche 13 décembre</li>
+        <li>Dimanche 24 janvier</li>
+        <li>Dimanche 7 février</li>
+        <li>Dimanche 7 mars</li>
+        <li>Dimanche 4 avril</li>
+        <li>Dimanche 23 mai</li>
+        <li>Dimanche 13 juin</li>
+      </ul>
+      <p>Nous vous communiquerons d'autres dates ultérieurement. Ces rendez-vous treptois sont aussi l’occasion de petits goûters revigorants… n’hésitez pas à tenter vos nouvelles recettes !</p>
+    </div>
+    <Image src={dance} alt="Pas de tango pendant une pratique" widths={[500, 850]} sizes="(max-width: 800px) 100vw, 45vw" class="inner-photo inner-photo--portrait" loading="lazy" />
+  </section>
 
-<Image
-  slot="content2"
-  src="/img/photos/parada.jpg"
-  width={800}
-  height={500}
-  alt="Jambes qui dansent"
-/>
-
-<section slot='content1'>
-
-## Nos prochaines pratiques tango à Trept
-
-On vous attend avec votre bonne humeur, votre envie de danser, de partager et de passer un bon moment ensemble les :
-
-- Dimanche 13 décembre
-- Dimanche 24 janvier
-- Dimanche 7 février
-- Dimanche 7 mars
-- Dimanche 4 avril
-- Dimanche 23 mai
-- Dimanche 13 juin
-
-Nous vous communiquerons d'autres dates ultérieurement.
-
-Gourmands et gourmandes savent que ces rendez-vous treptois sont aussi l’occasion de petits goûters revigorants … n’hésitez pas à tenter vos nouvelles recettes 😁
-
-**Lieu** : Salle Jacques Mathieu, place de la mairie, 38460 Trept
-
-### Comment participer aux pratiques tango ?
-
-📍Les pratiques auront lieu à la salle Jacques Mathieu, place de la Mairie (aile droite de la mairie) à Trept.
-
-L'adhesion de 10 euros à l'année est demandée pour y participer. L'entrée est ensuite libre !
-
-</section>
-</TextWithImage>
-
-<TextWithImage order="imageText">
-<Image
-  slot="content1"
-  src="/img/photos/newsletter.jpg"
-  width={800}
-  height={500}
-  
-  alt="Jambes qui dansent"
-/>
-
-<section slot='content2'>
-<h2>Pour ne rien rater</h2>
-
-<p>
-  Pour être tenu au courant de nos futures pratiques, milongas et festival,
-  abonnez-vous à notre newsletter
-</p>
-<NewsletterBeehiiv />
-
-</section>
-</TextWithImage>
-</Container>
+  <section class="inner-section inner-tint" aria-labelledby="participer-heading">
+    <div class="inner-wrap">
+      <h2 id="participer-heading">Comment participer ?</h2>
+      <div class="inner-details">
+        <div><h3>Où se retrouver</h3><p>Salle Jacques Mathieu, place de la Mairie (aile droite de la mairie), 38460 Trept.</p></div>
+        <div><h3>Pour venir danser</h3><p>L’adhésion de 10 € à l’année est demandée pour participer. L’entrée est ensuite libre !</p></div>
+        <div><h3>Pour les prochaines dates</h3><p>Abonnez-vous aux nouvelles de l’association pour connaître les futures pratiques, stages et milongas.</p></div>
+      </div>
+    </div>
+  </section>
+  <MailInscriptionBanner />
+</div>

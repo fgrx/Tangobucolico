@@ -1,36 +1,25 @@
 ---
-import type actu from "../../interfaces/actu";
+import type { CollectionEntry } from "astro:content";
 import Actu from "../Actu.astro";
-import { Image } from "astro:assets";
-import imageActu from "../../assets/img/photos/parada2.jpg";
 
-export interface Props {
-  actus: Array<actu>;
-}
-
+export interface Props { actus: CollectionEntry<"actus">[]; }
 const { actus } = Astro.props;
 ---
 
-<div class="my-8 text-left bg-primaryLight">
-  <div class="container mx-auto px-6 py-10">
-    <div class="md:flex m-6">
-      <div class="md:w-3/5 text-left">
-        <section>
-          <h2 class="text-3xl">Quand est-ce qu'on danse ?</h2>
-          <p class="text-2xl">
-            Nos prochains événements de tango argentin du côté Crémieu
-          </p>
-          {actus.map((actu) => <Actu actu={actu} />)}
-        </section>
-      </div>
-      <div class="flex-1 md:w-2/5 hidden md:block">
-        <Image
-          class="object-cover h-96 w-full rounded-lg"
-          src={imageActu}
-          width={400}
-          alt="Deux personnes discutent"
-        />
-      </div>
+<section class="news" id="actualites" aria-labelledby="news-title">
+  <div class="news-inner">
+    <div class="news-heading">
+      <h2 id="news-title">Quand est-ce qu'on danse ?</h2>
     </div>
+    {actus.length > 0 ? <div class="news-list">{actus.map((actu) => <Actu actu={actu} />)}</div> : <p class="news-empty">De nouveaux rendez-vous arrivent bientôt. Revenez nous voir !</p>}
   </div>
-</div>
+</section>
+
+<style>
+  .news { background: var(--color-primaryMedium); color: #192c16; padding: clamp(3.5rem, 6vw, 5.5rem) 0; scroll-margin-top: 1rem; }
+  .news-inner { max-width: 1300px; padding-inline: clamp(1.25rem, 4vw, 4rem); margin: auto; }
+  .news-heading { margin-bottom: 2rem; }
+  .news h2 { color: inherit; font-size: clamp(2.2rem, 3.8vw, 3.8rem) !important; line-height: 1.1 !important; letter-spacing: -.02em; margin: 0 !important; }
+  .news-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  @media (max-width: 800px) { .news { padding-block: 2.5rem 3.5rem; } .news-heading { margin-bottom: 1.3rem; } .news-list { grid-template-columns: 1fr; } }
+</style>

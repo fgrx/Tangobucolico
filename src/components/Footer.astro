@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import Logo from "../assets/img/tangobucolico_logo_detour.png";
+import Logo from "../assets/img/tangobucolico_logo_rond.png";
 const { lang = "fr" } = Astro.props;
 ---
 
-<div class="bg-primaryMedium text-dark font-semibold mt-10 py-16">
+<div class="bg-menuDark text-white font-semibold mt-10 py-16">
   <div class="container mx-auto px-4">
     <div class="flex items-center gap-10 justify-center">
       <div>
@@ -12,7 +12,7 @@ const { lang = "fr" } = Astro.props;
           <Image
             src={Logo}
             width={154}
-            height={210}
+            height={154}
             alt="Logo Tango Bucólico"
           />
         </a>
@@ -22,27 +22,36 @@ const { lang = "fr" } = Astro.props;
         <nav>
           <ul class="text-xl">
             <li class="h-8">
-              <a class="hover:underline" href={lang === "en" ? "/en/tango-bucolico-festival" : "/tango-bucolico-festival"}
-                >Festival</a
+              <a
+                class="hover:underline"
+                href={
+                  lang === "en"
+                    ? "/en/tango-bucolico-festival"
+                    : "/tango-bucolico-festival"
+                }
               >
+                Festival
+              </a>
             </li>
             <li class="h-8">
-              <a class="hover:underline" href="/milongas-bals-de-tango"
-                >Milongas</a
-              >
-            </li>
-                        <li class="h-8">
-              <a class="hover:underline" href="/pratiques-stages-tango"
-                >{lang === "en" ? "Practica & workshops" : "Pratiques"}</a
-              >
+              <a class="hover:underline" href="/milongas-bals-de-tango">
+                Milongas
+              </a>
             </li>
             <li class="h-8">
-              <a class="hover:underline" href="/contact">Contact</a>
+              <a class="hover:underline" href="/pratiques-stages-tango">
+                {lang === "en" ? "Practica & workshops" : "Pratiques"}
+              </a>
+            </li>
+            <li class="h-8">
+              <a class="hover:underline" href="/contact">
+                Contact
+              </a>
             </li>
             <li>
-              <a class="hover:underline" href="/mentions-legales"
-                >{lang === "en" ? "Legal notice" : "Mentions légales"}</a
-              >
+              <a class="hover:underline" href="/mentions-legales">
+                {lang === "en" ? "Legal notice" : "Mentions légales"}
+              </a>
             </li>
           </ul>
         </nav>

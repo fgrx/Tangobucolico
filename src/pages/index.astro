@@ -1,74 +1,125 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
-import Logo from "../assets/img/tangobucolico_logo_rond.png";
-import MailInscriptionBanner from "../components/home/MailInscriptionBanner.astro";
-import MainChoice from "../components/home/MainChoice.astro";
-import TextWithImage from "../components/TextWithImage.astro";
+import logo from "../assets/img/tangobucolico_logo_rond.png";
+import hero from "../assets/img/photos/balphoto2.jpg";
+import festival from "../assets/img/photos/orchestre.jpg";
+import milonga from "../assets/img/photos/balcloitre.jpg";
+import pratique from "../assets/img/photos/pratique.jpg";
+import about from "../assets/img/photos/flou.jpg";
 import ActuList from "../components/home/ActuList.astro";
-import TopHome from "../components/home/TopHome.astro"
-import actus from "../actu.json"
+import ContactForm from "../components/vue/ContactForm.vue";
+import MailInscriptionBanner from "../components/home/MailInscriptionBanner.astro";
+import { getCollection } from "astro:content";
 
 const title = "Tango Bucólico, le tango argentin à Crémieu et ses environs";
-
-
+const actus = (await getCollection("actus")).sort((a, b) => a.id.localeCompare(b.id));
 ---
 
 <Layout title={title}>
-  <main>
-    <div class="text-center mt-6">
-      
-      <div>
-        <section>
-          <Image
-            class="mx-auto"
-            src={Logo}
-            width={250}
-            height={250}
-            alt="Logo de Tango Bucólico"
-          />
-
-          <h1 class="title-site text-5xl mb-4">Tango Bucólico</h1>
-          <p class="text-xl mb-2">Dansez le tango argentin en Nord-Isère</p>
-        </section>  
+  <main class="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual">
+        <Image src={hero} alt="Danseurs de tango sous les arches à Crémieu" widths={[640, 960, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-photo" />
       </div>
-     
-      <TopHome />
+      <div class="hero-copy">
+        <h1 id="hero-title">Le tango argentin <em>doux et bucolique</em></h1>
+        <p>À Crémieu et en Nord-Isère, retrouvons-nous pour danser, partager et faire vivre le tango argentin.</p>
+      </div>
+      <Image src={logo} width={280} height={280} alt="Logo de Tango Bucólico, une rose rouge" class="hero-logo" />
+    </section>
 
-      <ActuList actus={actus} />
-        
-      <MainChoice />
+    <ActuList actus={actus} />
 
-      <MailInscriptionBanner />
+    <section class="explore section-wrap" aria-label="Explorer nos activités">
+      <div class="explore-grid">
+        <a class="explore-item" href="/tango-bucolico-festival">
+          <Image src={festival} alt="Orchestre jouant lors du festival Tango Bucólico" widths={[400, 700]} sizes="(max-width: 800px) 100vw, 33vw" loading="lazy" />
+          <span class="explore-text"><strong>Festival</strong><small>Tous les ans, le 1er week-end de juillet</small></span>
+        </a>
+        <a class="explore-item" href="/milongas-bals-de-tango">
+          <Image src={milonga} alt="Couples dansant le tango dans le cloître" widths={[400, 700]} sizes="(max-width: 800px) 100vw, 33vw" loading="lazy" />
+          <span class="explore-text"><strong>Milongas</strong><small>Les bals de tango argentil</small></span>
+        </a>
+        <a class="explore-item" href="/pratiques-stages-tango">
+          <Image src={pratique} alt="Danseurs réunis pendant une pratique de tango" widths={[400, 700]} sizes="(max-width: 800px) 100vw, 33vw" loading="lazy" />
+          <span class="explore-text"><strong>Pratiques</strong><small>Pour s'entrainer, expérimenter et progresser !</small></span>
+        </a>
+      </div>
+    </section>
 
-      <TextWithImage>
-        <div slot="content1">
-          <h2>Qui sommes-nous ?</h2>
-          <p>
-            Tango Bucólico, c’est une équipe de passionné·e·s lancée dans la
-            folle aventure d’un festival à Crémieu à ciel ouvert, avec grand
-            orchestre, parquet sous les étoiles et tangueros de tous horizons.
-          </p>
-          <p>
-            Tango Bucólico c’est aussi le désir de faire vivre cette danse au
-            quotidien dans la région, avec des cours, des pratiques, des stages, des
-            ateliers, des bals… et des fleurs ! Le Tango Argentin embrasse mille
-            réalités, mille styles et imaginaires mais, au fond, c’est une danse
-            où l’on trouve bonheur à aller vers l’autre, à l’écouter au plus
-            juste pour marcher ensemble. Alors bienvenue à vous !
-          </p>
-        </div>
+    <section class="about section-wrap" aria-labelledby="about-title">
+      <div class="about-image"><Image src={about} alt="Couple dansant le tango" widths={[500, 850]} sizes="(max-width: 800px) 100vw, 45vw" loading="lazy" /></div>
+      <div class="about-copy">
+        <h2 id="about-title">Pour un tango tout doux et bucolique</h2>
+        <p>Tango Bucólico, c’est une équipe de passionné·e·s lancée dans la folle aventure d’un festival à Crémieu à ciel ouvert, avec grand orchestre, parquet sous les étoiles et tangueros de tous horizons.</p>
+        <p>C’est aussi le désir de faire vivre cette danse au quotidien dans la région, avec des cours, des pratiques, des stages, des ateliers et des bals. Une danse où l’on trouve bonheur à aller vers l’autre et à marcher ensemble. Alors bienvenue à vous !</p>
+      </div>
+    </section>
 
-        <div slot="content2" class="hidden md:block">
-          <Image
-            class="mx-auto"
-            src="/img/photos/flou.jpg"
-            width={800}
-            height={500}
-            alt="Logo de Tango Bucólico"
-          />
-        </div>
-      </TextWithImage>
-    </div>
+    <MailInscriptionBanner />
+
+    <section class="contact section-wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <h2 id="contact-title">Besoin de nous contacter ?</h2>
+        <p>Une question sur un bal, une pratique ou le festival ? Écrivez-nous, nous serons ravis de vous répondre.</p>
+        <img class="contact-illustration" src="/img/assets/lettre-campagne.svg" width="600" height="340" loading="lazy" alt="Une lettre ornée d’un cœur rouge s’envole au-dessus des collines et d’un village à la campagne" />
+      </div>
+      <div class="contact-form"><ContactForm client:load /></div>
+    </section>
+    <form name="contact" method="POST" data-netlify="true" hidden aria-hidden="true">
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
   </main>
 </Layout>
+
+<style>
+  .home { --ink: #243322; --forest: #283e2b; --leaf: #9cbb60; --paper: #fdfaee; color: var(--ink); }
+  .home :global(h1), .home :global(h2), .home :global(h3) { color: inherit; }
+  .home :global(a:focus-visible), .home :global(button:focus-visible), .home :global(input:focus-visible), .home :global(textarea:focus-visible) { outline: 3px solid #b91c1c; outline-offset: 4px; }
+  .home :global(::selection) { background: #b0cf76; color: #243322; }
+  .hero { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: clamp(520px, 65vw, 720px); padding: clamp(2rem, 5vw, 5.5rem) clamp(1.5rem, 5vw, 6rem); background: #283e2b; color: #fff; }
+  .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(13, 28, 18, .82) 0%, rgba(13, 28, 18, .43) 55%, rgba(13, 28, 18, .18) 100%); }
+  .hero-copy { position: relative; max-width: 700px; }
+  .hero-logo { width: clamp(180px, 20vw, 280px); height: auto; flex: none; }
+  .hero h1 { font-size: clamp(3.5rem, 6.5vw, 6rem) !important; line-height: 1.08; letter-spacing: -.025em; max-width: 12ch; margin: 0 0 1.4rem; }
+  .hero h1 em { color: #ffd9d4; font-weight: 700; }
+  .hero p { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.55; max-width: 36ch; margin-bottom: 0 !important; }
+  .hero-visual { position: absolute; z-index: -2; inset: 0; overflow: hidden; }
+  .hero-visual :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+  .section-wrap { max-width: 1300px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
+  .explore { padding-top: clamp(4rem, 7vw, 7rem); padding-bottom: clamp(4rem, 7vw, 7rem); }
+  .about h2, .contact h2 { font-size: clamp(2.2rem, 3.8vw, 3.8rem) !important; line-height: 1.12 !important; letter-spacing: -.02em; margin: 0 !important; }
+  .explore-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .explore-item { display: block; color: inherit; text-decoration: none; }
+  .explore-item :global(img) { display: block; width: 100%; height: clamp(210px, 24vw, 310px); object-fit: cover; }
+  .explore-item:nth-child(2) :global(img) { object-position: center 35%; }
+  .explore-text { display: flex; flex-direction: column; gap: .25rem; padding: 1.1rem 0 1rem; border-bottom: 1px solid #a5b59b; }
+  .explore-text strong { font-family: Rufina, Georgia, serif; font-size: 1.6rem; }
+  .explore-text small { font-size: .95rem; }
+  .explore-item:hover .explore-text { border-color: #8c222a; color: #8c222a; }
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-top: 2rem; padding-bottom: clamp(4rem, 7vw, 7rem); }
+  .about-image :global(img) { width: 100%; height: clamp(300px, 36vw, 470px); object-fit: cover; }
+  .about-copy { max-width: 58ch; line-height: 1.65; }
+  .about-copy h2 { margin-bottom: 1.5rem !important; }
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 8vw, 7rem); padding-top: clamp(4rem, 7vw, 7rem); padding-bottom: clamp(4rem, 7vw, 7rem); }
+  .contact-copy p { margin-top: 1.5rem; max-width: 31ch; line-height: 1.6; }
+  .contact-illustration { display: block; width: min(100%, 500px); height: auto; margin-top: 1.5rem; }
+  .contact-form { padding: 1rem 1.5rem 1.5rem; background: #dce6ca; }
+  .contact-form :global(input:focus-visible), .contact-form :global(textarea:focus-visible) { outline-color: var(--forest); }
+  .contact-form :global(button) { cursor: pointer; }
+  @media (max-width: 800px) {
+    .hero { min-height: clamp(560px, 85svh, 720px); flex-direction: column; justify-content: center; align-items: stretch; gap: 2rem; padding: 2.5rem 1.5rem; }
+    .hero::before { background: linear-gradient(0deg, rgba(13, 28, 18, .92) 0%, rgba(13, 28, 18, .72) 52%, rgba(13, 28, 18, .25) 100%); }
+    .hero-logo { order: -1; align-self: flex-start; width: clamp(120px, 34vw, 170px); }
+    .hero h1 { font-size: clamp(3rem, 10vw, 4rem) !important; max-width: 13ch; }
+    .hero-visual :global(img) { object-position: 40% center; }
+    .explore-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .explore-item :global(img) { height: 250px; }
+    .about, .contact { grid-template-columns: 1fr; }
+    .about-image :global(img) { height: 320px; }
+    .contact-form { padding: 1rem 1.25rem 1.5rem; }
+  }
+</style>

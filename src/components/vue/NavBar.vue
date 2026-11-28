@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
+import logo from "../../assets/img/tangobucolico_logo_rond.png";
 
 const props = defineProps({
   menus: Array,
@@ -18,21 +19,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="w-full h-16 flex items-center shadow-lg bg-menuDark">
+  <div class="nav-bar w-full h-16 flex items-center shadow-lg bg-menuDark">
     <!-- logo part -->
-    <div class="container mx-auto float-root">
-      <div class="float-left mt-0">
+    <div class="nav-bar-inner container mx-auto float-root">
+      <div class="nav-brand float-left mt-0">
         <a :href="siteUrl">
           <div class="flex h-16 items-center">
             <img
-              src="/img/assets/tangobucolico_logo_rose.png"
+              :src="logo.src"
               width="50"
-              height="auto"
+              height="50"
               alt="Logo de Tango Bucólico"
               class="ml-2 md:ml-0"
             />
 
-            <div class="title-site ml-4 text-white text-3xl font-bold">
+            <div class="title-site ml-3 md:ml-4 text-white text-xl sm:text-3xl font-bold">
               Tango Bucólico
             </div>
           </div>
@@ -40,15 +41,15 @@ onMounted(() => {
       </div>
 
       <!-- Horizontal menu -->
-      <div class="flex h-16 items-center float-right mr-0 md:mr-4">
-        <div class="hidden md:block md:flex md:justify-between md:bg-menu">
+      <div class="nav-links flex h-16 items-center float-right mr-0 md:mr-4">
+        <div class="nav-links-content hidden md:block md:flex md:justify-between">
           <div
-            class="flex hidden md:flex md:items-center order-3 md:order-1"
+            class="nav-links-list flex hidden md:flex md:items-center order-3 md:order-1"
             id="menu"
           >
             <nav>
               <ul
-                class="md:flex h-full items-center justify-between text-base text-white"
+                class="nav-items md:flex h-full items-center justify-between text-base text-white"
               >
                 <li v-for="menu in menus" :key="menu.id">
                   <a
@@ -62,8 +63,8 @@ onMounted(() => {
           </div>
         </div>
       </div>
-      <div class="float-right items-center mt-3 mr-2 md:ml-0">
-        <label for="menu-toggle" class="cursor-pointer md:hidden block">
+       <div class="nav-burger float-right items-center mt-3 mr-2 md:ml-0">
+         <label for="menu-toggle" class="cursor-pointer md:hidden block">
           <button
             class="text-customGreenDark"
             aria-label="Open Menu"
@@ -108,16 +109,16 @@ onMounted(() => {
       </div>
     </transition>
     <aside
-      class="-ml-64 transform text-center bg-primary text-white top-0 left-0 w-64 bg-menu fixed h-full overflow-auto ease-in-out transition-all duration-300 z-30 pt-4"
+      class="-ml-64 transform text-center bg-menuDark text-white top-0 left-0 w-64 fixed h-full overflow-auto ease-in-out transition-all duration-300 z-30 pt-4"
       :class="isOpen ? 'translate-x-0 ml-0' : '-translate-x-full'"
     >
       <a :href="siteUrl">
         <img
-          src="/img/assets/tangobucolico_logo_detour.webp"
+          :src="logo.src"
           width="100"
-          height="auto"
+          height="100"
           alt="Logo de Tango Bucólico"
-          class="logo-white mx-auto"
+          class="mx-auto"
         />
       </a>
 
@@ -139,4 +140,52 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+@media (min-width: 754px) and (max-width: 1099px) {
+  .nav-bar {
+    height: auto;
+  }
+
+  .nav-bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-brand {
+    float: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-links {
+    float: none;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    justify-content: center;
+    padding: 0 1rem 0.75rem;
+  }
+
+  .nav-links-content,
+  .nav-links-list,
+  .nav-items {
+    display: flex;
+  }
+
+  .nav-items {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.25rem;
+  }
+
+  .nav-items a {
+    white-space: nowrap;
+  }
+
+  .nav-burger {
+    display: none;
+  }
+}
+</style>
