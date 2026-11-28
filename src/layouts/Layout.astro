@@ -72,6 +72,47 @@ const fonts =
     <slot />
 
     <Footer lang={lang} />
+    <script>
+      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      if (!motionPreference.matches && "IntersectionObserver" in window) {
+        const groups = [
+          { selector: ".news-heading, .about-copy, .contact-copy, .inner-section h2, .inner-section .inner-lead", kind: "text" },
+          { selector: ".news-item, .explore-item, .inner-details > div, .inner-section .inner-split > *, .inner-page .newsletter, article > section > div:not(.inner-page)", kind: "item" },
+          { selector: ".about-image, .contact-illustration, .inner-photo, .inner-hero-photo", kind: "photo" },
+          { selector: ".contact-form, .inner-form", kind: "item" },
+        ];
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.remove("scroll-motion-pending");
+              entry.target.classList.add("scroll-motion-visible");
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.01 },
+        );
+
+        for (const { selector, kind } of groups) {
+          for (const element of document.querySelectorAll<HTMLElement>(selector)) {
+            // Never hide content already on screen when the script starts.
+            if (element.getBoundingClientRect().top < window.innerHeight * 0.92) continue;
+            element.classList.add("scroll-motion-pending", `scroll-motion--${kind}`);
+            observer.observe(element);
+          }
+        }
+
+        motionPreference.addEventListener("change", (event) => {
+          if (!event.matches) return;
+          observer.disconnect();
+          document.querySelectorAll(".scroll-motion-pending").forEach((element) => {
+            element.classList.remove("scroll-motion-pending");
+          });
+        });
+      }
+    </script>
   </body>
 </html>
 
