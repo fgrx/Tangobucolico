@@ -1,0 +1,41 @@
+---
+title: "Tango Bucólico Festival"
+subtitle: "More information coming soon!"
+slug: "en/tango-bucolico-festival"
+lang: "en"
+description: "Join us for the next Tango Bucólico Festival in Crémieu, France, from 2 to 4 July 2027."
+image: "/img/photos/orchestre.jpg"
+ogImage: "/img/photos/festival/2025/banner2025-site.jpg"
+hasTopBanner: true
+---
+
+import TextWithImage from "../../components/TextWithImage.astro";
+import EditionsPrecedentes from "../../components/EditionsPrecedentes.astro";
+import { Image } from "astro:assets";
+
+<TextWithImage order="imageText">
+
+  <Image
+    slot="content2"
+    src="/img/photos/pied4.jpg"
+    height={600}
+    width={1000}
+    alt="Tango dancers' feet on the dance floor"
+  />
+
+  <section slot="content1">
+    ## See you from 2 to 4 July 2027 for the next edition!
+
+    <p>
+      Be among the first to receive the 2027 programme: subscribe to our newsletter.
+    </p>
+    <script
+      async
+      src="https://subscribe-forms.beehiiv.com/v3/loader.js"
+      data-beehiiv-form="7cec9154-7ea6-4108-8a3b-6a7619f65c75"
+    ></script>
+  </section>
+
+</TextWithImage>
+
+<EditionsPrecedentes title="Memories from previous editions" lang="en" />

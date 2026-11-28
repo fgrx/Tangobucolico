@@ -7,16 +7,26 @@ import Footer from "../components/Footer.astro";
 export interface Props {
   title: string;
   ogImage?: string;
+  lang?: "fr" | "en";
 }
 
-const { title, ogImage } = Astro.props;
+const { title, ogImage, lang = "fr" } = Astro.props;
+const navigation =
+  lang === "en"
+    ? [
+        { title: "Festival", url: "/en/tango-bucolico-festival" },
+        { title: "Milongas", url: "/milongas-bals-de-tango" },
+        { title: "Practicas & workshops", url: "/pratiques-stages-tango" },
+        { title: "Contact", url: "/contact" },
+      ]
+    : menus;
 
 const fonts =
   "https://fonts.googleapis.com/css2?family=Average+Sans&family=Birthstone+Bounce:wght@500&family=Rufina:wght@700&display=swap";
 ---
 
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -25,13 +35,14 @@ const fonts =
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href={fonts} rel="preload" as="style" />
+    <link href={fonts} rel="preload" as="style" />
 
-    {ogImage && <meta
-      property="og:image"
-      content={`https://tangobucolico.com${ogImage}`}
-    />
-    }
+    {ogImage && (
+      <meta
+        property="og:image"
+        content={`https://tangobucolico.com${ogImage}`}
+      />
+    )}
 
     <link
       rel="stylesheet"
@@ -40,13 +51,27 @@ const fonts =
       onload="this.media='all'"
     />
     <title>{title}</title>
+    {lang === "en" && (
+      <link
+        rel="alternate"
+        hreflang="fr"
+        href="https://tangobucolico.com/tango-bucolico-festival"
+      />
+    )}
+    {lang === "fr" &&
+      Astro.url.pathname.replace(/\/$/, "") === "/tango-bucolico-festival" && (
+        <link
+          rel="alternate"
+          hreflang="en"
+          href="https://tangobucolico.com/en/tango-bucolico-festival"
+        />
+      )}
   </head>
   <body class="bg-background text-dark">
-
-    <NavBar client:load siteUrl="/" menus={menus} />
+    <NavBar client:load siteUrl="/" menus={navigation} />
     <slot />
 
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>
 

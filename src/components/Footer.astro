@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Logo from "../assets/img/tangobucolico_logo_detour.png";
+const { lang = "fr" } = Astro.props;
 ---
 
 <div class="bg-primaryMedium text-dark font-semibold mt-10 py-16">
@@ -21,7 +22,7 @@ import Logo from "../assets/img/tangobucolico_logo_detour.png";
         <nav>
           <ul class="text-xl">
             <li class="h-8">
-              <a class="hover:underline" href="/tango-bucolico-festival"
+              <a class="hover:underline" href={lang === "en" ? "/en/tango-bucolico-festival" : "/tango-bucolico-festival"}
                 >Festival</a
               >
             </li>
@@ -32,7 +33,7 @@ import Logo from "../assets/img/tangobucolico_logo_detour.png";
             </li>
                         <li class="h-8">
               <a class="hover:underline" href="/pratiques-stages-tango"
-                >Pratiques</a
+                >{lang === "en" ? "Practica & workshops" : "Pratiques"}</a
               >
             </li>
             <li class="h-8">
@@ -40,7 +41,7 @@ import Logo from "../assets/img/tangobucolico_logo_detour.png";
             </li>
             <li>
               <a class="hover:underline" href="/mentions-legales"
-                >Mentions légales</a
+                >{lang === "en" ? "Legal notice" : "Mentions légales"}</a
               >
             </li>
           </ul>

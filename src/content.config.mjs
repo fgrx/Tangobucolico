@@ -12,6 +12,7 @@ export const collections = {
       image: z.string().optional(),
       ogImage: z.string().optional(),
       hasTopBanner: z.boolean().optional(),
+      lang: z.enum(["fr", "en"]).optional(),
     }),
   }),
   editions: defineCollection({

@@ -4,9 +4,10 @@ import { getCollection } from "astro:content";
 
 export interface Props {
   title?: string;
+  lang?: "fr" | "en";
 }
 
-const { title = "Souvenirs de nos éditions précédentes" } = Astro.props;
+const { title = "Souvenirs de nos éditions précédentes", lang = "fr" } = Astro.props;
 
 const editions = (await getCollection("editions")).sort(
   (a, b) => b.data.year - a.data.year,
@@ -31,15 +32,16 @@ const editions = (await getCollection("editions")).sort(
               src={edition.data.cardImage ?? edition.data.ogImage}
               width={600}
               height={450}
-              alt={`Photo de l'édition ${edition.data.year} du festival`}
+              alt={lang === "en" ? `Photo from the ${edition.data.year} festival` : `Photo de l'édition ${edition.data.year} du festival`}
             />
             <div class="absolute inset-0 bg-black opacity-20 group-hover:opacity-40 transition-opacity rounded-lg" />
             <div class="absolute inset-0 flex items-center justify-center text-white">
               <div class="text-center">
                 <p class="text-5xl title">{edition.data.year}</p>
-                {edition.data.subtitle && (
+                {lang === "fr" && edition.data.subtitle && (
                   <p class="text-lg mt-2">{edition.data.subtitle}</p>
                 )}
+                {lang === "en" && <p class="text-lg mt-2">View the archive (in French)</p>}
               </div>
             </div>
           </a>
